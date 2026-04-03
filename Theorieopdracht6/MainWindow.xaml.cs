@@ -29,14 +29,18 @@ namespace Theorieopdracht6
         private void CmbPort_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             geselecteerdePoort = new SerialPort(CmbPort.SelectedItem.ToString(), 115200);
+            geselecteerdePoort.DataReceived += DataReceived;
             geselecteerdePoort.Open();
+        }
 
-            while (true)
+        private void DataReceived(object sender, SerialDataReceivedEventArgs e)
+        {
+            string lijn = geselecteerdePoort.ReadLine();
+
+            Dispatcher.Invoke(() =>
             {
-                string lijn = geselecteerdePoort.ReadLine();
-                Console.WriteLine(lijn);
                 LblPower.Content = lijn;
-            }
+            });
         }
 
         private void btnDisconnect_Click(object sender, RoutedEventArgs e)
