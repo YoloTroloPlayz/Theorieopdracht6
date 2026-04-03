@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Sender/Sender.csproj" />
+  <Project Path="Theorieopdracht6/Theorieopdracht6.csproj" />
+</Solution>
